@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Speech Quality &amp; Content Preservation Listening Test</title>
+<style>
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --text: #1b1f24; --muted: #5b6470; --line: #dde1e6;
+  --accent: #2563eb; --accent-text: #ffffff; --ok: #15803d; --warn: #b45309; --play: #e8efff;
+  --b0: #fde2e2; --b1: #fdebd3; --b2: #fdf6cf; --b3: #e3f4dc; --b4: #d6efe6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111418; --card: #1a1e24; --text: #e7eaee; --muted: #9aa3ae; --line: #2c323a;
+    --accent: #6b9bff; --accent-text: #0b1020; --ok: #4ade80; --warn: #fbbf24; --play: #1f2a44;
+    --b0: #3a2224; --b1: #3a2c1f; --b2: #36321c; --b3: #213325; --b4: #1d3330;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 0; }
+.muted { color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-top: 16px; }
+ul { padding-left: 20px; margin: 8px 0; }
+li { margin: 4px 0; }
+label { display: block; font-weight: 600; margin: 12px 0 6px; }
+input[type=text], textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--text); font: inherit; }
+textarea { font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; min-height: 220px; }
+button { font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+  padding: 8px 14px; cursor: pointer; }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.row-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 10px; }
+.bar > div { height: 100%; background: var(--accent); width: 0; }
+.ref { display: flex; align-items: center; gap: 12px; }
+.play { width: 74px; flex: none; }
+.play.on { background: var(--play); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.scale { display: grid; grid-template-columns: repeat(5, 1fr); font-size: 11px; color: var(--muted);
+  margin: 6px 46px 2px 130px; text-align: center; }
+.scale span { border-radius: 4px; padding: 2px 0; }
+.scale span:nth-child(1) { background: var(--b0); } .scale span:nth-child(2) { background: var(--b1); }
+.scale span:nth-child(3) { background: var(--b2); } .scale span:nth-child(4) { background: var(--b3); }
+.scale span:nth-child(5) { background: var(--b4); }
+.item-block { padding: 11px 0; border-top: 1px solid var(--line); }
+.item-block:first-of-type { border-top: 0; }
+.item { display: flex; align-items: center; gap: 10px; }
+.letter { width: 38px; flex: none; font-weight: 700; font-size: 17px; text-align: center; }
+.item input[type=range] { flex: 1; accent-color: var(--accent); height: 28px; min-width: 0; }
+.val { width: 36px; flex: none; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.item-block.untouched .val { color: var(--muted); font-weight: 400; }
+.item-block.untouched input[type=range] { opacity: .35; filter: grayscale(1); }
+.item-block.unplayed .letter { color: var(--warn); }
+.content-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 0 130px; flex-wrap: wrap; font-size: 12.5px; }
+.content-label { color: var(--muted); font-weight: 600; margin-right: 4px; }
+.cpill { padding: 3px 10px; font-size: 12.5px; border-radius: 999px; }
+.cpill.active-intact { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+.cpill.active-minor { background: #fef9c3; border-color: #ca8a04; color: #713f12; font-weight: 600; }
+.cpill.active-altered { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 600; }
+.hint { font-size: 13px; color: var(--warn); min-height: 20px; }
+.done { color: var(--ok); font-weight: 600; }
+kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+
+<section id="s-start">
+  <h1>Speech Quality &amp; Linguistic Content Listening Test</h1>
+  <p class="muted">About 10&ndash;12 minutes (10 trials). Please use headphones in a quiet room.</p>
+  <div class="card">
+    <h2>Instructions</h2>
+    <ul>
+      <li>Each trial presents a clean <b>Reference</b> utterance and five anonymous samples <b>A&ndash;E</b> of the same utterance.</li>
+      <li><b>1. Overall Quality (0&ndash;100 MUSHRA slider):</b> Rate each sample from 0 to 100 compared with the clean Reference (noise suppression, naturalness, and absence of artifacts). One of A&ndash;E is the hidden clean Reference itself &mdash; rate it <b>100</b> once identified.</li>
+      <li><b>2. Speech Content vs. Reference (1-click check):</b> Compare the spoken words in each sample against the clean Reference and select whether:
+        <ul>
+          <li><b>Words intact</b>: Exact same words as Reference (no added, omitted, or altered words).</li>
+          <li><b>Minor phoneme blur</b>: Same words, slight consonant/vowel muffling.</li>
+          <li><b>Word added/omitted/altered</b>: Any word added, dropped, or changed relative to the Reference.</li>
+        </ul>
+      </li>
+      <li>Shortcuts: <kbd>R</kbd> Reference, <kbd>1</kbd>&ndash;<kbd>5</kbd> samples A&ndash;E, <kbd>Space</kbd> stop.</li>
+    </ul>
+    <label for="name">Your name or initials</label>
+    <input id="name" type="text" autocomplete="off" placeholder="e.g. L.X.">
+    <label>Volume check</label>
+    <div class="ref"><button class="play" id="vol-play">Play</button>
+      <span class="muted">Set a comfortable headphone volume, then keep it fixed throughout the test.</span></div>
+    <div class="row-btns">
+      <button class="primary" id="start" disabled>Start</button>
+      <button id="reset-start" hidden>Reset for new listener</button>
+      <span id="resume-note" class="muted"></span>
+    </div>
+  </div>
+</section>
+
+<section id="s-trial" hidden>
+  <div class="top"><h1 id="t-title">Trial 1 of 10</h1><span class="muted" id="t-sub"></span></div>
+  <div class="bar"><div id="t-bar"></div></div>
+  <div class="card">
+    <div class="ref"><button class="play" id="ref-play">Play</button><b>Reference</b>
+      <span class="muted">clean ground-truth speech (compare both quality and spoken words against this)</span></div>
+  </div>
+  <div class="card">
+    <div class="scale"><span>Bad (0&ndash;20)</span><span>Poor (20&ndash;40)</span><span>Fair (40&ndash;60)</span><span>Good (60&ndash;80)</span><span>Excellent (80&ndash;100)</span></div>
+    <div id="items"></div>
+  </div>
+  <div class="row-btns">
+    <button id="back">Back</button>
+    <button class="primary" id="next" disabled>Next</button>
+    <span class="hint" id="hint"></span>
+  </div>
+</section>
+
+<section id="s-end" hidden>
+  <h1>Thank you!</h1>
+  <p class="muted">Please click <b>Copy results</b> and send the copied text back to Liang (via WeChat / Slack / Teams / email to <b>liang.xu@vuw.ac.nz</b>), or click <b>Email results</b> / <b>Download .txt</b>.</p>
+  <div class="card">
+    <label for="comments">Comments (optional)</label>
+    <input id="comments" type="text" placeholder="Any observations on speech quality or content">
+    <label for="out">Results (compatible with automated parser &mdash; send all lines from #MUSHRA_CONTENT to #end)</label>
+    <textarea id="out" readonly></textarea>
+    <div class="row-btns">
+      <button class="primary" id="copy">Copy results</button>
+      <button id="email">Email results</button>
+      <button id="download">Download .txt</button>
+      <button id="edit">Back to last trial</button>
+      <button id="reset-end">Start new listener</button>
+    </div>
+    <p id="copied" class="done" style="margin: 10px 0 0;"></p>
+  </div>
+</section>
+
+</main>
+<script src="stimuli.js"></script>
+<script>
+(function () {
+  "use strict";
+  var KEY = "mushra:" + STIM.test_id;
+  var LETTERS = "ABCDEFGH";
+  var T = STIM.trials;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function fresh() {
+    var trials = {};
+    T.forEach(function (t) {
+      var perm = shuffle(t.items.map(function (_, i) { return i; }));
+      var s = {}, p = {}, cnt = {};
+      t.items.forEach(function (it) { s[it.c] = null; p[it.c] = 0; cnt[it.c] = null; });
+      trials[t.id] = { perm: perm, scores: s, plays: p, content: cnt };
+    });
+    return { listener: "", started: null, finished: null, order: shuffle(T.map(function (t) { return t.id; })),
+             cur: 0, trials: trials, comments: "", stage: "start" };
+  }
+  function load() {
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.trials && s.order) return s; } catch (e) {}
+    return null;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+  var st = load() || fresh();
+  var cache = {}, playing = null, playingBtn = null;
+  function audio(f) {
+    if (!cache[f]) { var a = new Audio(f); a.preload = "auto"; cache[f] = a;
+      a.addEventListener("ended", function () { if (playing === a) stopAll(); }); }
+    return cache[f];
+  }
+  function stopAll() {
+    if (playing) { playing.pause(); }
+    if (playingBtn) { playingBtn.classList.remove("on"); playingBtn.textContent = "Play"; }
+    playing = null; playingBtn = null;
+  }
+  function toggle(f, btn, onStart) {
+    var a = audio(f);
+    if (playing === a) { stopAll(); return; }
+    var t = playing && !playing.ended ? playing.currentTime : 0;
+    stopAll();
+    try { a.currentTime = (t > 0 && a.duration && t < a.duration - 0.05) ? t : 0; } catch (e) {}
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+    playing = a; playingBtn = btn; btn.classList.add("on"); btn.textContent = "Stop";
+    if (onStart) onStart();
+  }
+  function show(id) {
+    ["s-start", "s-trial", "s-end"].forEach(function (s) { $(s).hidden = s !== id; });
+    window.scrollTo(0, 0);
+  }
+
+  $("name").value = st.listener || "";
+  function nameOk() { $("start").disabled = $("name").value.trim().length === 0; }
+  $("name").addEventListener("input", nameOk); nameOk();
+  if (st.started && st.stage !== "start") {
+    $("resume-note").textContent = "Saved progress found for \"" + (st.listener || "previous session") + "\"; Start resumes where you left off.";
+    $("reset-start").hidden = false;
+  }
+  function doReset() {
+    if (!confirm("Clear saved scores in this browser and start fresh for a new listener?")) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    st = fresh();
+    $("name").value = "";
+    $("resume-note").textContent = "";
+    $("reset-start").hidden = true;
+    $("copied").textContent = "";
+    nameOk();
+    show("s-start");
+  }
+  $("reset-start").addEventListener("click", doReset);
+  $("reset-end").addEventListener("click", doReset);
+  $("vol-play").addEventListener("click", function () { toggle(T[0].ref, $("vol-play")); });
+  $("start").addEventListener("click", function () {
+    st.listener = $("name").value.trim();
+    if (!st.started) st.started = new Date().toISOString();
+    if (st.stage === "end") { renderEnd(); return; }
+    st.stage = "trial"; save(); renderTrial();
+  });
+
+  function trialComplete(id) {
+    var tr = st.trials[id];
+    return Object.keys(tr.scores).every(function (c) {
+      return tr.scores[c] !== null && tr.plays[c] > 0 && tr.content[c] !== null;
+    });
+  }
+  function updateNext() {
+    var id = st.order[st.cur], tr = st.trials[id];
+    var t = T.filter(function (x) { return x.id === id; })[0];
+    var unplayed = [], unrated = [], uncontent = [];
+    tr.perm.forEach(function (k, pos) {
+      var c = t.items[k].c;
+      if (!tr.plays[c]) unplayed.push(LETTERS[pos]);
+      if (tr.scores[c] === null) unrated.push(LETTERS[pos]);
+      if (!tr.content[c]) uncontent.push(LETTERS[pos]);
+    });
+    var msg = [];
+    if (unplayed.length) msg.push("Play " + unplayed.join(", "));
+    if (unrated.length) msg.push("rate quality " + unrated.join(", "));
+    if (uncontent.length) msg.push("mark content " + uncontent.join(", "));
+    var hundred = Object.keys(tr.scores).some(function (c) { return tr.scores[c] === 100; });
+    $("hint").textContent = msg.length ? msg.join("; ") + "." : (hundred ? "" : "Tip: one sample is the hidden Reference; rate it 100.");
+    $("next").disabled = msg.length > 0;
+    $("next").textContent = st.cur === st.order.length - 1 ? "Finish" : "Next";
+  }
+
+  var curBtns = [];
+  function renderTrial() {
+    stopAll(); show("s-trial");
+    var id = st.order[st.cur], tr = st.trials[id];
+    var t = T.filter(function (x) { return x.id === id; })[0];
+    $("t-title").textContent = "Trial " + (st.cur + 1) + " of " + st.order.length;
+    $("t-sub").textContent = st.listener;
+    $("t-bar").style.width = (100 * st.cur / st.order.length) + "%";
+    $("back").disabled = st.cur === 0;
+    var box = $("items"); box.innerHTML = "";
+    var btns = [];
+    tr.perm.forEach(function (k, pos) {
+      var it = t.items[k], c = it.c, v = tr.scores[c], cv = tr.content[c];
+      var blk = document.createElement("div");
+      blk.className = "item-block" + (v === null ? " untouched" : "") + (tr.plays[c] ? "" : " unplayed");
+      blk.innerHTML =
+        '<div class="item">' +
+          '<span class="letter">' + LETTERS[pos] + '</span><button class="play">Play</button>' +
+          '<input type="range" min="0" max="100" step="1"><span class="val"></span>' +
+        '</div>' +
+        '<div class="content-row">' +
+          '<span class="content-label">Content vs. Reference:</span>' +
+          '<button type="button" class="cpill" data-cv="intact">Words intact</button>' +
+          '<button type="button" class="cpill" data-cv="minor">Minor phoneme blur</button>' +
+          '<button type="button" class="cpill" data-cv="altered">Word added / omitted / altered</button>' +
+        '</div>';
+      var btn = blk.querySelector(".play"), rng = blk.querySelector("input"), val = blk.querySelector(".val");
+      var pills = blk.querySelectorAll(".cpill");
+      rng.value = v === null ? 50 : v; val.textContent = v === null ? "–" : v;
+      function syncPills() {
+        pills.forEach(function (pb) {
+          var kind = pb.getAttribute("data-cv");
+          pb.className = "cpill" + (tr.content[c] === kind ? " active-" + kind : "");
+        });
+      }
+      syncPills();
+      btn.addEventListener("click", function () {
+        toggle(it.f, btn, function () { tr.plays[c]++; blk.classList.remove("unplayed"); save(); updateNext(); });
+      });
+      rng.addEventListener("input", function () {
+        tr.scores[c] = parseInt(rng.value, 10); val.textContent = rng.value; blk.classList.remove("untouched");
+        if (tr.scores[c] === 100 && !tr.content[c]) { tr.content[c] = "intact"; syncPills(); }
+        save(); updateNext();
+      });
+      pills.forEach(function (pb) {
+        pb.addEventListener("click", function () {
+          tr.content[c] = pb.getAttribute("data-cv"); syncPills(); save(); updateNext();
+        });
+      });
+      box.appendChild(blk); btns.push({ btn: btn, f: it.f, play: function () { btn.click(); } });
+    });
+    $("ref-play").onclick = function () { toggle(t.ref, $("ref-play")); };
+    curBtns = btns;
+    updateNext();
+  }
+
+  $("next").addEventListener("click", function () {
+    if (!trialComplete(st.order[st.cur])) return;
+    if (st.cur < st.order.length - 1) { st.cur++; save(); renderTrial(); }
+    else { st.finished = new Date().toISOString(); st.stage = "end"; save(); renderEnd(); }
+  });
+  $("back").addEventListener("click", function () { if (st.cur > 0) { st.cur--; save(); renderTrial(); } });
+  document.addEventListener("keydown", function (e) {
+    if ($("s-trial").hidden || (e.target.tagName === "INPUT" && e.target.type === "text")) return;
+    if (e.key === "r" || e.key === "R") { $("ref-play").click(); e.preventDefault(); }
+    else if (e.key >= "1" && e.key <= "9" && curBtns[+e.key - 1]) { curBtns[+e.key - 1].play(); e.preventDefault(); }
+    else if (e.key === " ") { stopAll(); e.preventDefault(); }
+  });
+
+  function results() {
+    var L = [];
+    L.push("#MUSHRA_CONTENT results v1");
+    L.push("#test_id\t" + STIM.test_id);
+    L.push("#listener\t" + st.listener.replace(/\s+/g, " "));
+    L.push("#started\t" + st.started);
+    L.push("#finished\t" + st.finished);
+    L.push("#comments\t" + (st.comments || "").replace(/\s+/g, " "));
+    L.push("listener\tposition\ttrial\tslot\tcondition\tscore\tcontent\tplays");
+    st.order.forEach(function (id, pos) {
+      var tr = st.trials[id], t = T.filter(function (x) { return x.id === id; })[0];
+      tr.perm.forEach(function (k, slot) {
+        var c = t.items[k].c;
+        L.push([st.listener.replace(/\s+/g, " "), pos + 1, id, LETTERS[slot], c, tr.scores[c], tr.content[c], tr.plays[c]].join("\t"));
+      });
+    });
+    L.push("#end");
+    return L.join("\n");
+  }
+  function renderEnd() {
+    stopAll(); show("s-end");
+    $("comments").value = st.comments || "";
+    $("out").value = results();
+  }
+  $("comments").addEventListener("input", function () { st.comments = $("comments").value; save(); $("out").value = results(); });
+  $("copy").addEventListener("click", function () {
+    var txt = $("out").value, done = function () {
+      $("copied").textContent = "Copied to clipboard! Now paste and send it to Liang (WeChat / Slack / Teams / liang.xu@vuw.ac.nz).";
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(done, function () { $("out").select(); document.execCommand("copy"); done(); });
+    } else { $("out").select(); document.execCommand("copy"); done(); }
+  });
+  $("email").addEventListener("click", function () {
+    var subj = encodeURIComponent("Listening Test Results - " + (st.listener || "Listener"));
+    var body = encodeURIComponent($("out").value);
+    window.location.href = "mailto:liang.xu@vuw.ac.nz?subject=" + subj + "&body=" + body;
+  });
+  $("download").addEventListener("click", function () {
+    var name = "driftse_listening_" + (st.listener || "listener").replace(/[^A-Za-z0-9_-]+/g, "_") + ".txt";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([$("out").value], { type: "text/plain" }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+  $("edit").addEventListener("click", function () { st.stage = "trial"; st.cur = st.order.length - 1; save(); renderTrial(); });
+
+  if (st.stage === "end") renderEnd();
+})();
+</script>
+</body>
+</html>
