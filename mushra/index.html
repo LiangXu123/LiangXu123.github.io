@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Speech Quality &amp; Content Preservation Listening Test</title>
+<title>MUSHRA Speech Enhancement Listening Test</title>
 <style>
 :root {
   --bg: #f6f7f9; --card: #ffffff; --text: #1b1f24; --muted: #5b6470; --line: #dde1e6;
@@ -20,14 +20,18 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
-  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 820px; margin: 0 auto; padding: 24px 16px 48px; }
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 18px 16px 48px; }
+.topbar { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 8px; }
+.lang-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--card); padding: 2px; gap: 2px; }
+.lang-btn { border: 0; background: transparent; color: var(--muted); padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.lang-btn.active { background: var(--accent); color: var(--accent-text); }
 h1 { font-size: 22px; margin: 0 0 4px; }
 h2 { font-size: 17px; margin: 0; }
 .muted { color: var(--muted); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-top: 16px; }
 ul { padding-left: 20px; margin: 8px 0; }
-li { margin: 4px 0; }
+li { margin: 5px 0; }
 label { display: block; font-weight: 600; margin: 12px 0 6px; }
 input[type=text], textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px;
   background: var(--bg); color: var(--text); font: inherit; }
@@ -40,16 +44,16 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 10px; }
 .bar > div { height: 100%; background: var(--accent); width: 0; }
-.ref { display: flex; align-items: center; gap: 12px; }
+.ref { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .play { width: 74px; flex: none; }
 .play.on { background: var(--play); border-color: var(--accent); color: var(--accent); font-weight: 600; }
 .scale { display: grid; grid-template-columns: repeat(5, 1fr); font-size: 11px; color: var(--muted);
-  margin: 6px 46px 2px 130px; text-align: center; }
+  margin: 6px 46px 6px 130px; text-align: center; gap: 2px; }
 .scale span { border-radius: 4px; padding: 2px 0; }
 .scale span:nth-child(1) { background: var(--b0); } .scale span:nth-child(2) { background: var(--b1); }
 .scale span:nth-child(3) { background: var(--b2); } .scale span:nth-child(4) { background: var(--b3); }
 .scale span:nth-child(5) { background: var(--b4); }
-.item-block { padding: 11px 0; border-top: 1px solid var(--line); }
+.item-block { padding: 10px 0; border-top: 1px solid var(--line); }
 .item-block:first-of-type { border-top: 0; }
 .item { display: flex; align-items: center; gap: 10px; }
 .letter { width: 38px; flex: none; font-weight: 700; font-size: 17px; text-align: center; }
@@ -58,43 +62,36 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .item-block.untouched .val { color: var(--muted); font-weight: 400; }
 .item-block.untouched input[type=range] { opacity: .35; filter: grayscale(1); }
 .item-block.unplayed .letter { color: var(--warn); }
-.content-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 0 130px; flex-wrap: wrap; font-size: 12.5px; }
-.content-label { color: var(--muted); font-weight: 600; margin-right: 4px; }
-.cpill { padding: 3px 10px; font-size: 12.5px; border-radius: 999px; }
-.cpill.active-intact { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
-.cpill.active-minor { background: #fef9c3; border-color: #ca8a04; color: #713f12; font-weight: 600; }
-.cpill.active-altered { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 600; }
 .hint { font-size: 13px; color: var(--warn); min-height: 20px; }
 .done { color: var(--ok); font-weight: 600; }
 kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+@media (max-width: 600px) {
+  .scale { margin-left: 0; margin-right: 0; font-size: 10px; }
+}
 [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
 
+<div class="topbar">
+  <div class="lang-switch" role="group" aria-label="Language switcher">
+    <button type="button" class="lang-btn active" id="lang-en">English</button>
+    <button type="button" class="lang-btn" id="lang-zh">中文</button>
+  </div>
+</div>
+
 <section id="s-start">
-  <h1>Speech Quality &amp; Linguistic Content Listening Test</h1>
-  <p class="muted">About 10&ndash;12 minutes (10 trials). Please use headphones in a quiet room.</p>
+  <h1 id="i-start-title">MUSHRA Speech Enhancement Listening Test</h1>
+  <p class="muted" id="i-start-sub">About 8&ndash;10 minutes (10 trials). Please use headphones in a quiet room.</p>
   <div class="card">
-    <h2>Instructions</h2>
-    <ul>
-      <li>Each trial presents a clean <b>Reference</b> utterance and five anonymous samples <b>A&ndash;E</b> of the same utterance.</li>
-      <li><b>1. Overall Quality (0&ndash;100 MUSHRA slider):</b> Rate each sample from 0 to 100 compared with the clean Reference (noise suppression, naturalness, and absence of artifacts). One of A&ndash;E is the hidden clean Reference itself &mdash; rate it <b>100</b> once identified.</li>
-      <li><b>2. Speech Content vs. Reference (1-click check):</b> Compare the spoken words in each sample against the clean Reference and select whether:
-        <ul>
-          <li><b>Words intact</b>: Exact same words as Reference (no added, omitted, or altered words).</li>
-          <li><b>Minor phoneme blur</b>: Same words, slight consonant/vowel muffling.</li>
-          <li><b>Word added/omitted/altered</b>: Any word added, dropped, or changed relative to the Reference.</li>
-        </ul>
-      </li>
-      <li>Shortcuts: <kbd>R</kbd> Reference, <kbd>1</kbd>&ndash;<kbd>5</kbd> samples A&ndash;E, <kbd>Space</kbd> stop.</li>
-    </ul>
-    <label for="name">Your name or initials</label>
+    <h2 id="i-inst-title">Instructions</h2>
+    <ul id="i-inst-list"></ul>
+    <label for="name" id="i-name-label">Your name or initials</label>
     <input id="name" type="text" autocomplete="off" placeholder="e.g. L.X.">
-    <label>Volume check</label>
+    <label id="i-vol-label">Volume check</label>
     <div class="ref"><button class="play" id="vol-play">Play</button>
-      <span class="muted">Set a comfortable headphone volume, then keep it fixed throughout the test.</span></div>
+      <span class="muted" id="i-vol-note">Set a comfortable headphone volume, then keep it fixed throughout the test.</span></div>
     <div class="row-btns">
       <button class="primary" id="start" disabled>Start</button>
       <button id="reset-start" hidden>Reset for new listener</button>
@@ -107,11 +104,11 @@ kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-
   <div class="top"><h1 id="t-title">Trial 1 of 10</h1><span class="muted" id="t-sub"></span></div>
   <div class="bar"><div id="t-bar"></div></div>
   <div class="card">
-    <div class="ref"><button class="play" id="ref-play">Play</button><b>Reference</b>
-      <span class="muted">clean ground-truth speech (compare both quality and spoken words against this)</span></div>
+    <div class="ref"><button class="play" id="ref-play">Play</button><b id="i-ref-title">Reference</b>
+      <span class="muted" id="i-ref-note">clean reference speech (rate samples 0&ndash;100 relative to this)</span></div>
   </div>
   <div class="card">
-    <div class="scale"><span>Bad (0&ndash;20)</span><span>Poor (20&ndash;40)</span><span>Fair (40&ndash;60)</span><span>Good (60&ndash;80)</span><span>Excellent (80&ndash;100)</span></div>
+    <div class="scale" id="i-scale"><span>Bad (0&ndash;20)</span><span>Poor (20&ndash;40)</span><span>Fair (40&ndash;60)</span><span>Good (60&ndash;80)</span><span>Excellent (80&ndash;100)</span></div>
     <div id="items"></div>
   </div>
   <div class="row-btns">
@@ -122,12 +119,12 @@ kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-
 </section>
 
 <section id="s-end" hidden>
-  <h1>Thank you!</h1>
-  <p class="muted">Please click <b>Copy results</b> and send the copied text back to Liang (via WeChat / Slack / Teams / email to <b>liang.xu@vuw.ac.nz</b>), or click <b>Email results</b> / <b>Download .txt</b>.</p>
+  <h1 id="i-end-title">Thank you!</h1>
+  <p class="muted" id="i-end-sub">Please click <b>Copy results</b> and send the copied text back to Liang (via WeChat / Slack / Teams / email to <b>liang.xu@vuw.ac.nz</b>), or click <b>Email results</b> / <b>Download .txt</b>.</p>
   <div class="card">
-    <label for="comments">Comments (optional)</label>
-    <input id="comments" type="text" placeholder="Any observations on speech quality or content">
-    <label for="out">Results (compatible with automated parser &mdash; send all lines from #MUSHRA_CONTENT to #end)</label>
+    <label for="comments" id="i-comments-label">Comments (optional)</label>
+    <input id="comments" type="text" placeholder="Any optional remarks on speech quality">
+    <label for="out" id="i-out-label">Results (send all lines from #MUSHRA to #end)</label>
     <textarea id="out" readonly></textarea>
     <div class="row-btns">
       <button class="primary" id="copy">Copy results</button>
@@ -148,7 +145,103 @@ kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-
   var KEY = "mushra:" + STIM.test_id;
   var LETTERS = "ABCDEFGH";
   var T = STIM.trials;
+  var N_COND = T[0].items.length;
+  var LAST_LETTER = LETTERS[N_COND - 1];
   var $ = function (id) { return document.getElementById(id); };
+
+  var I18N = {
+    en: {
+      docTitle: "MUSHRA Speech Enhancement Listening Test",
+      startTitle: "MUSHRA Speech Enhancement Listening Test",
+      startSub: "About 8\u201310 minutes (" + T.length + " trials). Please use headphones in a quiet room.",
+      instTitle: "Instructions",
+      instHtml:
+        "<li>Each trial presents a clean <b>Reference</b> utterance and " + N_COND + " anonymous samples <b>A\u2013" + LAST_LETTER + "</b> of the same utterance.</li>" +
+        "<li>Listen to the Reference and each sample, then rate overall speech quality from <b>0 to 100</b> compared with the clean Reference (noise suppression, speech naturalness, and absence of distortions or artifacts).</li>" +
+        "<li>One of A\u2013" + LAST_LETTER + " is the hidden clean Reference itself \u2014 rate it <b>100</b> once identified.</li>" +
+        "<li>Shortcuts: <kbd>R</kbd> Reference, <kbd>1</kbd>\u2013<kbd>" + N_COND + "</kbd> samples A\u2013" + LAST_LETTER + ", <kbd>Space</kbd> stop.</li>",
+      nameLabel: "Your name or initials",
+      namePh: "e.g. L.X.",
+      volLabel: "Volume check",
+      volNote: "Set a comfortable headphone volume, then keep it fixed throughout the test.",
+      startBtn: "Start",
+      resetStartBtn: "Reset for new listener",
+      resumeNote: function (who) { return "Saved progress found for \"" + (who || "previous session") + "\"; Start resumes where you left off."; },
+      resetConfirm: "Clear saved scores in this browser and start fresh for a new listener?",
+      trialTitle: function (cur, tot) { return "Trial " + cur + " of " + tot; },
+      refTitle: "Reference",
+      refNote: "clean reference speech (rate samples 0\u2013100 relative to this)",
+      scale: ["Bad (0\u201320)", "Poor (20\u201340)", "Fair (40\u201360)", "Good (60\u201380)", "Excellent (80\u2013100)"],
+      play: "Play",
+      stop: "Stop",
+      back: "Back",
+      next: "Next",
+      finish: "Finish",
+      hintPlay: function (xs) { return "Play " + xs; },
+      hintRate: function (xs) { return "rate " + xs; },
+      hintSep: "; ",
+      hintEnd: ".",
+      hintHundred: "Tip: one sample is the hidden Reference; rate it 100.",
+      endTitle: "Thank you!",
+      endSubHtml: "Please click <b>Copy results</b> and send the copied text back to Liang (via WeChat / Slack / Teams / email to <b>liang.xu@vuw.ac.nz</b>), or click <b>Email results</b> / <b>Download .txt</b>.",
+      commentsLabel: "Comments (optional)",
+      commentsPh: "Any optional remarks on speech quality",
+      outLabel: "Results (send all lines from #MUSHRA to #end)",
+      copyBtn: "Copy results",
+      emailBtn: "Email results",
+      downloadBtn: "Download .txt",
+      editBtn: "Back to last trial",
+      resetEndBtn: "Start new listener",
+      copiedMsg: "Copied to clipboard! Now paste and send it to Liang (WeChat / Slack / Teams / liang.xu@vuw.ac.nz)."
+    },
+    zh: {
+      docTitle: "MUSHRA 语音增强主观音质听测",
+      startTitle: "MUSHRA 语音增强主观音质听测",
+      startSub: "全程约 8\u201310 分钟（共 " + T.length + " 题）。请在安静环境中佩戴耳机完成测试。",
+      instTitle: "测试说明",
+      instHtml:
+        "<li>每道题提供一段纯净的<b>参考语音 (Reference)</b>，以及同一句话的 " + N_COND + " 段匿名待测音频 <b>A\u2013" + LAST_LETTER + "</b>。</li>" +
+        "<li>请试听参考语音与各待测样本，与纯净参考语音对比，在 <b>0\u2013100 分</b>范围内拖动滑块评估整体语音质量（综合噪声抑制、语音自然度以及有无失真或伪影）。</li>" +
+        "<li>A\u2013" + LAST_LETTER + " 中有一段是<b>隐藏的纯净参考语音本身</b>，识别出后请给它打 <b>100 分</b>。</li>" +
+        "<li>键盘快捷键：<kbd>R</kbd> 播放参考语音，<kbd>1</kbd>\u2013<kbd>" + N_COND + "</kbd> 播放样本 A\u2013" + LAST_LETTER + "，<kbd>Space</kbd> 停止播放。</li>",
+      nameLabel: "您的姓名或姓名缩写",
+      namePh: "例如：L.X. 或 张三",
+      volLabel: "音量校准",
+      volNote: "请先点击试听并调至舒适的耳机音量，测试过程中请保持音量不变。",
+      startBtn: "开始测试",
+      resetStartBtn: "清空并开始新测试者",
+      resumeNote: function (who) { return "检测到“" + (who || "上次会话") + "”的已存进度，点击“开始测试”可继续作答。"; },
+      resetConfirm: "确定清空当前浏览器中的已存评分，并为新测试者重新开始吗？",
+      trialTitle: function (cur, tot) { return "第 " + cur + " / " + tot + " 题"; },
+      refTitle: "参考语音 (Reference)",
+      refNote: "纯净参考语音（请以此为基准在 0\u2013100 分内为各样本打分）",
+      scale: ["极差 (0\u201320)", "较差 (20\u201340)", "一般 (40\u201360)", "良好 (60\u201380)", "极好 (80\u2013100)"],
+      play: "播放",
+      stop: "停止",
+      back: "上一题",
+      next: "下一题",
+      finish: "完成测试",
+      hintPlay: function (xs) { return "请先播放 " + xs; },
+      hintRate: function (xs) { return "请为 " + xs + " 拖动滑块打分"; },
+      hintSep: "；",
+      hintEnd: "。",
+      hintHundred: "提示：其中一个样本是隐藏的纯净参考语音本身，请给它打 100 分。",
+      endTitle: "非常感谢您的参与！",
+      endSubHtml: "请点击<b>复制结果</b>并将复制的文本直接发送给徐亮（微信 / Slack / Teams / 邮箱 <b>liang.xu@vuw.ac.nz</b>），或点击<b>邮件发送</b> / <b>下载 .txt</b>。",
+      commentsLabel: "备注或反馈（可选）",
+      commentsPh: "对语音质量的任何补充意见（可留空）",
+      outLabel: "测试结果数据（请完整发送从 #MUSHRA 到 #end 的全部内容）",
+      copyBtn: "复制结果",
+      emailBtn: "邮件发送",
+      downloadBtn: "下载 .txt",
+      editBtn: "返回最后一题",
+      resetEndBtn: "开始新测试者",
+      copiedMsg: "已复制到剪贴板！请直接粘贴发送给徐亮（微信 / Slack / Teams / liang.xu@vuw.ac.nz）。"
+    }
+  };
+
+  var lang = "en";
+  function trText() { return I18N[lang]; }
 
   function shuffle(a) {
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -158,21 +251,25 @@ kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-
     var trials = {};
     T.forEach(function (t) {
       var perm = shuffle(t.items.map(function (_, i) { return i; }));
-      var s = {}, p = {}, cnt = {};
-      t.items.forEach(function (it) { s[it.c] = null; p[it.c] = 0; cnt[it.c] = null; });
-      trials[t.id] = { perm: perm, scores: s, plays: p, content: cnt };
+      var s = {}, p = {};
+      t.items.forEach(function (it) { s[it.c] = null; p[it.c] = 0; });
+      trials[t.id] = { perm: perm, scores: s, plays: p };
     });
     return { listener: "", started: null, finished: null, order: shuffle(T.map(function (t) { return t.id; })),
              cur: 0, trials: trials, comments: "", stage: "start" };
   }
   function load() {
-    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.trials && s.order) return s; } catch (e) {}
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY));
+      if (s && s.trials && s.order && s.trials[T[0].id] && s.trials[T[0].id].perm.length === N_COND) return s;
+    } catch (e) {}
     return null;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 
   var st = load() || fresh();
-  var cache = {}, playing = null, playingBtn = null;
+  var cache = {}, playing = null, playingBtn = null, copiedFlag = false;
+
   function audio(f) {
     if (!cache[f]) { var a = new Audio(f); a.preload = "auto"; cache[f] = a;
       a.addEventListener("ended", function () { if (playing === a) stopAll(); }); }
@@ -180,7 +277,7 @@ kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-
   }
   function stopAll() {
     if (playing) { playing.pause(); }
-    if (playingBtn) { playingBtn.classList.remove("on"); playingBtn.textContent = "Play"; }
+    if (playingBtn) { playingBtn.classList.remove("on"); playingBtn.textContent = trText().play; }
     playing = null; playingBtn = null;
   }
   function toggle(f, btn, onStart) {
@@ -190,7 +287,7 @@ kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-
     stopAll();
     try { a.currentTime = (t > 0 && a.duration && t < a.duration - 0.05) ? t : 0; } catch (e) {}
     var p = a.play(); if (p && p.catch) p.catch(function () {});
-    playing = a; playingBtn = btn; btn.classList.add("on"); btn.textContent = "Stop";
+    playing = a; playingBtn = btn; btn.classList.add("on"); btn.textContent = trText().stop;
     if (onStart) onStart();
   }
   function show(id) {
@@ -198,22 +295,77 @@ kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-
     window.scrollTo(0, 0);
   }
 
+  function applyLang() {
+    var L = trText();
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = L.docTitle;
+    $("lang-en").classList.toggle("active", lang === "en");
+    $("lang-zh").classList.toggle("active", lang === "zh");
+
+    $("i-start-title").textContent = L.startTitle;
+    $("i-start-sub").textContent = L.startSub;
+    $("i-inst-title").textContent = L.instTitle;
+    $("i-inst-list").innerHTML = L.instHtml;
+    $("i-name-label").textContent = L.nameLabel;
+    $("name").placeholder = L.namePh;
+    $("i-vol-label").textContent = L.volLabel;
+    $("i-vol-note").textContent = L.volNote;
+    $("start").textContent = L.startBtn;
+    $("reset-start").textContent = L.resetStartBtn;
+    if (st.started && st.stage !== "start") {
+      $("resume-note").textContent = L.resumeNote(st.listener);
+      $("reset-start").hidden = false;
+    } else {
+      $("resume-note").textContent = "";
+    }
+
+    $("i-ref-title").textContent = L.refTitle;
+    $("i-ref-note").textContent = L.refNote;
+    var scSpans = $("i-scale").querySelectorAll("span");
+    L.scale.forEach(function (txt, idx) { if (scSpans[idx]) scSpans[idx].textContent = txt; });
+    $("back").textContent = L.back;
+
+    document.querySelectorAll("button.play").forEach(function (b) {
+      b.textContent = (b === playingBtn) ? L.stop : L.play;
+    });
+
+    if (!$("s-trial").hidden) {
+      $("t-title").textContent = L.trialTitle(st.cur + 1, st.order.length);
+      updateNext();
+    }
+
+    $("i-end-title").textContent = L.endTitle;
+    $("i-end-sub").innerHTML = L.endSubHtml;
+    $("i-comments-label").textContent = L.commentsLabel;
+    $("comments").placeholder = L.commentsPh;
+    $("i-out-label").textContent = L.outLabel;
+    $("copy").textContent = L.copyBtn;
+    $("email").textContent = L.emailBtn;
+    $("download").textContent = L.downloadBtn;
+    $("edit").textContent = L.editBtn;
+    $("reset-end").textContent = L.resetEndBtn;
+    if (copiedFlag) $("copied").textContent = L.copiedMsg;
+  }
+
+  $("lang-en").addEventListener("click", function () { lang = "en"; applyLang(); });
+  $("lang-zh").addEventListener("click", function () { lang = "zh"; applyLang(); });
+
   $("name").value = st.listener || "";
   function nameOk() { $("start").disabled = $("name").value.trim().length === 0; }
   $("name").addEventListener("input", nameOk); nameOk();
-  if (st.started && st.stage !== "start") {
-    $("resume-note").textContent = "Saved progress found for \"" + (st.listener || "previous session") + "\"; Start resumes where you left off.";
-    $("reset-start").hidden = false;
-  }
+
   function doReset() {
-    if (!confirm("Clear saved scores in this browser and start fresh for a new listener?")) return;
+    if (!confirm(trText().resetConfirm)) return;
+    stopAll();
     try { localStorage.removeItem(KEY); } catch (e) {}
     st = fresh();
+    copiedFlag = false;
     $("name").value = "";
     $("resume-note").textContent = "";
     $("reset-start").hidden = true;
     $("copied").textContent = "";
     nameOk();
+    applyLang();
     show("s-start");
   }
   $("reset-start").addEventListener("click", doReset);
@@ -229,77 +381,57 @@ kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-
   function trialComplete(id) {
     var tr = st.trials[id];
     return Object.keys(tr.scores).every(function (c) {
-      return tr.scores[c] !== null && tr.plays[c] > 0 && tr.content[c] !== null;
+      return tr.scores[c] !== null && tr.plays[c] > 0;
     });
   }
   function updateNext() {
+    var L = trText();
     var id = st.order[st.cur], tr = st.trials[id];
     var t = T.filter(function (x) { return x.id === id; })[0];
-    var unplayed = [], unrated = [], uncontent = [];
+    var unplayed = [], unrated = [];
     tr.perm.forEach(function (k, pos) {
       var c = t.items[k].c;
       if (!tr.plays[c]) unplayed.push(LETTERS[pos]);
       if (tr.scores[c] === null) unrated.push(LETTERS[pos]);
-      if (!tr.content[c]) uncontent.push(LETTERS[pos]);
     });
     var msg = [];
-    if (unplayed.length) msg.push("Play " + unplayed.join(", "));
-    if (unrated.length) msg.push("rate quality " + unrated.join(", "));
-    if (uncontent.length) msg.push("mark content " + uncontent.join(", "));
+    if (unplayed.length) msg.push(L.hintPlay(unplayed.join(", ")));
+    if (unrated.length) msg.push(L.hintRate(unrated.join(", ")));
     var hundred = Object.keys(tr.scores).some(function (c) { return tr.scores[c] === 100; });
-    $("hint").textContent = msg.length ? msg.join("; ") + "." : (hundred ? "" : "Tip: one sample is the hidden Reference; rate it 100.");
+    $("hint").textContent = msg.length ? msg.join(L.hintSep) + L.hintEnd : (hundred ? "" : L.hintHundred);
     $("next").disabled = msg.length > 0;
-    $("next").textContent = st.cur === st.order.length - 1 ? "Finish" : "Next";
+    $("next").textContent = st.cur === st.order.length - 1 ? L.finish : L.next;
   }
 
   var curBtns = [];
   function renderTrial() {
+    var L = trText();
     stopAll(); show("s-trial");
     var id = st.order[st.cur], tr = st.trials[id];
     var t = T.filter(function (x) { return x.id === id; })[0];
-    $("t-title").textContent = "Trial " + (st.cur + 1) + " of " + st.order.length;
+    $("t-title").textContent = L.trialTitle(st.cur + 1, st.order.length);
     $("t-sub").textContent = st.listener;
     $("t-bar").style.width = (100 * st.cur / st.order.length) + "%";
     $("back").disabled = st.cur === 0;
     var box = $("items"); box.innerHTML = "";
     var btns = [];
     tr.perm.forEach(function (k, pos) {
-      var it = t.items[k], c = it.c, v = tr.scores[c], cv = tr.content[c];
+      var it = t.items[k], c = it.c, v = tr.scores[c];
       var blk = document.createElement("div");
       blk.className = "item-block" + (v === null ? " untouched" : "") + (tr.plays[c] ? "" : " unplayed");
       blk.innerHTML =
         '<div class="item">' +
-          '<span class="letter">' + LETTERS[pos] + '</span><button class="play">Play</button>' +
+          '<span class="letter">' + LETTERS[pos] + '</span><button class="play">' + L.play + '</button>' +
           '<input type="range" min="0" max="100" step="1"><span class="val"></span>' +
-        '</div>' +
-        '<div class="content-row">' +
-          '<span class="content-label">Content vs. Reference:</span>' +
-          '<button type="button" class="cpill" data-cv="intact">Words intact</button>' +
-          '<button type="button" class="cpill" data-cv="minor">Minor phoneme blur</button>' +
-          '<button type="button" class="cpill" data-cv="altered">Word added / omitted / altered</button>' +
         '</div>';
       var btn = blk.querySelector(".play"), rng = blk.querySelector("input"), val = blk.querySelector(".val");
-      var pills = blk.querySelectorAll(".cpill");
-      rng.value = v === null ? 50 : v; val.textContent = v === null ? "–" : v;
-      function syncPills() {
-        pills.forEach(function (pb) {
-          var kind = pb.getAttribute("data-cv");
-          pb.className = "cpill" + (tr.content[c] === kind ? " active-" + kind : "");
-        });
-      }
-      syncPills();
+      rng.value = v === null ? 50 : v; val.textContent = v === null ? "\u2013" : v;
       btn.addEventListener("click", function () {
         toggle(it.f, btn, function () { tr.plays[c]++; blk.classList.remove("unplayed"); save(); updateNext(); });
       });
       rng.addEventListener("input", function () {
         tr.scores[c] = parseInt(rng.value, 10); val.textContent = rng.value; blk.classList.remove("untouched");
-        if (tr.scores[c] === 100 && !tr.content[c]) { tr.content[c] = "intact"; syncPills(); }
         save(); updateNext();
-      });
-      pills.forEach(function (pb) {
-        pb.addEventListener("click", function () {
-          tr.content[c] = pb.getAttribute("data-cv"); syncPills(); save(); updateNext();
-        });
       });
       box.appendChild(blk); btns.push({ btn: btn, f: it.f, play: function () { btn.click(); } });
     });
@@ -323,18 +455,18 @@ kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-
 
   function results() {
     var L = [];
-    L.push("#MUSHRA_CONTENT results v1");
+    L.push("#MUSHRA results v1");
     L.push("#test_id\t" + STIM.test_id);
     L.push("#listener\t" + st.listener.replace(/\s+/g, " "));
     L.push("#started\t" + st.started);
     L.push("#finished\t" + st.finished);
     L.push("#comments\t" + (st.comments || "").replace(/\s+/g, " "));
-    L.push("listener\tposition\ttrial\tslot\tcondition\tscore\tcontent\tplays");
+    L.push("listener\tposition\ttrial\tslot\tcondition\tscore\tplays");
     st.order.forEach(function (id, pos) {
       var tr = st.trials[id], t = T.filter(function (x) { return x.id === id; })[0];
       tr.perm.forEach(function (k, slot) {
         var c = t.items[k].c;
-        L.push([st.listener.replace(/\s+/g, " "), pos + 1, id, LETTERS[slot], c, tr.scores[c], tr.content[c], tr.plays[c]].join("\t"));
+        L.push([st.listener.replace(/\s+/g, " "), pos + 1, id, LETTERS[slot], c, tr.scores[c], tr.plays[c]].join("\t"));
       });
     });
     L.push("#end");
@@ -348,19 +480,21 @@ kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-
   $("comments").addEventListener("input", function () { st.comments = $("comments").value; save(); $("out").value = results(); });
   $("copy").addEventListener("click", function () {
     var txt = $("out").value, done = function () {
-      $("copied").textContent = "Copied to clipboard! Now paste and send it to Liang (WeChat / Slack / Teams / liang.xu@vuw.ac.nz).";
+      copiedFlag = true;
+      $("copied").textContent = trText().copiedMsg;
     };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(txt).then(done, function () { $("out").select(); document.execCommand("copy"); done(); });
     } else { $("out").select(); document.execCommand("copy"); done(); }
   });
   $("email").addEventListener("click", function () {
-    var subj = encodeURIComponent("Listening Test Results - " + (st.listener || "Listener"));
+    var subj = encodeURIComponent("MUSHRA Listening Test Results - " + (st.listener || "Listener"));
     var body = encodeURIComponent($("out").value);
     window.location.href = "mailto:liang.xu@vuw.ac.nz?subject=" + subj + "&body=" + body;
   });
   $("download").addEventListener("click", function () {
-    var name = "driftse_listening_" + (st.listener || "listener").replace(/[^A-Za-z0-9_-]+/g, "_") + ".txt";
+    var safe = (st.listener || "listener").replace(/[^\w\u4e00-\u9fff-]+/g, "_");
+    var name = "driftse_mushra_" + safe + ".txt";
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([$("out").value], { type: "text/plain" }));
     a.download = name; document.body.appendChild(a); a.click();
@@ -368,6 +502,7 @@ kbd { font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-
   });
   $("edit").addEventListener("click", function () { st.stage = "trial"; st.cur = st.order.length - 1; save(); renderTrial(); });
 
+  applyLang();
   if (st.stage === "end") renderEnd();
 })();
 </script>
